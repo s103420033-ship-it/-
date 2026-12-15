@@ -10,17 +10,39 @@
     "webp": 2
   },
   "project_group_counts": {
-    "根目錄／未分類": 102,
+    "根目錄／未分類": 57,
+    "《舊味留痕》候選（根目錄）": 13,
+    "《無聲的證詞》候選（封面）": 1,
+    "非漫畫／外部截圖": 1,
+    "跨作品／篇章比較候選": 6,
+    "《無聲的證詞》候選（匿名來信段）": 7,
     "《雙重賽季》": 21,
     "《午夜金牌局》": 16,
     "《無名廚房》": 38,
     "《舊味留痕》": 38,
     "《無聲的證詞》": 28,
-    "跨作品待辨識素材": 6
+    "跨作品待辨識素材": 6,
+    "《無名廚房》候選（根目錄）": 1,
+    "《午夜金牌局》候選（根目錄）": 1,
+    "局部裁切／參照截圖": 13,
+    "版本總覽／接觸表": 2
   },
   "known_limitations": [
     "metadata index only; image binaries are not backed up in this repository",
     "SHA-256 has not been calculated",
     "visual near-duplicate review and page/version/adoption verification remain incomplete"
+  ],
+  "root_review_progress": {
+    "root_images_total": 102,
+    "root_images_reviewed_this_round": 45,
+    "root_images_still_unclassified": 57,
+    "notes": "45 root assets were visually inspected in batches 21–68. The remainder are kept in Root/unclassified until examined."
+  },
+  "verified_sha256_count": 13,
+  "duplicate_review_notes": [
+    "1000006790.png and 1000006817.jpg are close visual variants of the archived old_flavor_trace_page3_corrected.png; raw hashes differ.",
+    "1000006891.png is a visual candidate related to old_flavor_trace_page5_refined_records.png; raw hashes differ and image dimensions differ.",
+    "125.jpg and 86D2D4E4-1052-4B1E-8DBA-EF56D4D0E31C.jpeg are visually similar, but raw hashes differ.",
+    "B42E5877-72AE-4A1A-B261-339D28666FD8.webp and chart-1(9).png decode to pixel-identical images; raw hashes differ due to encoding."
   ]
 }

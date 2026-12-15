@@ -8,12 +8,13 @@
 - 待辨識：作品、頁碼、版本或來源不明。
 - 封存：保留歷史，不作目前製作基準。
 - 參考：角色、場景、道具或畫風參照。
+- 裁切／接觸表：局部畫面、對白截取或多圖比較，不視為獨立漫畫頁。
 
 ## 2. 登錄欄位
 每張圖至少記錄：素材 ID、檔名及 Library 路徑、所屬作品／頁碼／格位、版本、素材類型與狀態、原始來源、是否有明確採用確認、與前版差異、SHA-256（可取得時）、備註與待核對事項。
 
 ## 3. 重複檔案
-檔名相似不代表內容相同；檔名不同也可能是同圖。應以影像雜湊、尺寸、視覺內容及來源紀錄交叉比對。未完成比對前，不刪除或合併。相同檔案大小只能作為比對線索，不能證明重複。
+檔名相似不代表內容相同；檔名不同也可能是同圖。應以SHA-256、尺寸、解碼像素差異、視覺內容及來源紀錄交叉比對。未完成比對前，不刪除或合併。相同檔案大小只能作為比對線索，不能證明重複。
 
 ## 4. ChatGPT 圖庫同步限制
 本 GitHub 儲存庫不會自動讀取 ChatGPT 圖庫。圖片必須另行匯出後才能成為本儲存庫中的實際二進位檔。僅建立索引不代表圖片已備份。
@@ -32,6 +33,7 @@ assets/
   IMAGE_INVENTORY.csv
   IMAGE_INVENTORY_README.md
   IMAGE_INVENTORY_MANIFEST.json
+  ROOT_ASSET_REVIEW_BATCH_01.md
 scripts/validate_image_inventory.py
 .github/workflows/validate-image-inventory.yml
 ```
@@ -42,26 +44,40 @@ scripts/validate_image_inventory.py
 已重新執行 ChatGPT Library 圖像檔案遞迴盤點，並將 GitHub CSV 與目前 Library 清單逐筆比對：
 
 - 圖像檔案：249 筆（PNG 236、JPG 4、JPEG 7、WebP 2）。
-- 已歸入作品／分類資料夾：147 筆。
-- 根目錄未分類：102 筆。
+- 既有作品資料夾內：147 筆。
+- 根目錄素材：102 筆；本輪已視覺檢查並分流45筆，尚有57筆維持未分類。
 - 圖像清單分頁：3 頁；分頁警告：0。
 - 與 Library 比對：249/249 路徑匹配；MIME Type、檔案大小及建立時間均無差異。
+- SHA-256：本輪已計算12筆；其餘237筆尚未計算。
 
-完整 metadata 索引：[IMAGE_INVENTORY.csv](./IMAGE_INVENTORY.csv)；欄位說明：[IMAGE_INVENTORY_README.md](./IMAGE_INVENTORY_README.md)；機器可讀統計：[IMAGE_INVENTORY_MANIFEST.json](./IMAGE_INVENTORY_MANIFEST.json)。
+根目錄本輪暫定分流：
+- 13筆《舊味留痕》候選。
+- 7筆《無聲的證詞》匿名來信段候選（含1個像素相同的轉存副本）。
+- 1筆《無聲的證詞》封面候選。
+- 1筆《午夜金牌局》候選。
+- 1筆《無名廚房》候選。
+- 6筆跨作品／篇章比較候選。
+- 13筆局部裁切／參照截圖。
+- 2筆版本總覽／接觸表。
+- 1筆非漫畫外部截圖。
 
-**重要限制：** 這是完整的圖庫 metadata 清單，不是逐張視覺驗收，也不是圖片本體備份。尚未完成全部圖片的 SHA-256 計算、近似圖辨識、對話來源核實、正式頁碼與版本確認、採用狀態確認。根目錄 102 筆暫列待辨識；其餘 147 筆的資料夾分類也不等於正式採用證據。不得僅依檔名或資料夾將圖片標記為正式定稿。
+完整 metadata 索引：[IMAGE_INVENTORY.csv](./IMAGE_INVENTORY.csv)；欄位說明：[IMAGE_INVENTORY_README.md](./IMAGE_INVENTORY_README.md)；機器可讀統計：[IMAGE_INVENTORY_MANIFEST.json](./IMAGE_INVENTORY_MANIFEST.json)；本輪逐圖紀錄：[ROOT_ASSET_REVIEW_BATCH_01.md](./ROOT_ASSET_REVIEW_BATCH_01.md)。
+
+**重要限制：** 這是完整的圖庫 metadata 清單及第一輪局部視覺分流，不是249張逐圖驗收，也不是圖片本體備份。根目錄剩餘57筆尚未辨識；已暫定歸屬的候選也未取得使用者採用證據。SHA-256目前只有12筆，不能把近似像素圖、同一情節版本或轉存副本一律當成位元組相同檔。不得僅依檔名或資料夾將圖片標記為正式定稿。
 
 ## 7. 盤點完成條件
 - [x] 取得目前所有圖像檔案完整清單
-- [x] 建立 249 筆圖像 metadata 索引
-- [ ] 逐檔下載並計算 SHA-256
+- [x] 建立249筆圖像 metadata 索引
+- [x] 與目前Library逐筆核對路徑、MIME Type、檔案大小及建立時間
+- [x] 根目錄首批45筆完成視覺檢查與暫定分流
+- [ ] 完成剩餘57筆根目錄素材辨識
+- [ ] 逐檔下載並計算全部249筆 SHA-256
 - [ ] 比對重複及近似版本
 - [ ] 確認作品歸屬、頁碼及版本
 - [ ] 找到明確採用依據的才標記為正式採用
 - [ ] 未確認素材維持待辨識
 - [ ] 逐張完成畫面、文字與六格驗收
-- [x] 索引統計與目前 Library 檔案數一致
-- [ ] 圖片二進位檔實際備份到 GitHub，且確認上傳後可讀取
+- [ ] 圖片二進位檔實際備份到GitHub，且確認上傳後可讀取
 
 ## 8. 自動檢查
 GitHub Actions 透過 `scripts/validate_image_inventory.py` 檢查：

@@ -1,0 +1,18 @@
+# 作業系統與編輯器暫存
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# Python 暫存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 匯出及暫存資料夾
+tmp/
+temp/
+exports/tmp/

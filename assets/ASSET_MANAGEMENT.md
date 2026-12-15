@@ -31,21 +31,23 @@ assets/
   unidentified/
   IMAGE_INVENTORY.csv
   IMAGE_INVENTORY_README.md
+  IMAGE_INVENTORY_MANIFEST.json
+scripts/validate_image_inventory.py
+.github/workflows/validate-image-inventory.yml
 ```
 
 正式採用圖與候選圖分開保存；不得將候選圖移入正式頁面資料夾而不記錄確認依據。
 
 ## 6. 本次圖庫盤點（2026-12-15）
-
 已重新執行 ChatGPT Library 圖像檔案遞迴盤點，並將 GitHub CSV 與目前 Library 清單逐筆比對：
 
-- 圖像檔案：249 筆（PNG 236、JPEG 11、WebP 2）。
+- 圖像檔案：249 筆（PNG 236、JPG 4、JPEG 7、WebP 2）。
 - 已歸入作品／分類資料夾：147 筆。
 - 根目錄未分類：102 筆。
 - 圖像清單分頁：3 頁；分頁警告：0。
 - 與 Library 比對：249/249 路徑匹配；MIME Type、檔案大小及建立時間均無差異。
 
-完整 metadata 索引：[IMAGE_INVENTORY.csv](./IMAGE_INVENTORY.csv)；欄位說明：[IMAGE_INVENTORY_README.md](./IMAGE_INVENTORY_README.md)。
+完整 metadata 索引：[IMAGE_INVENTORY.csv](./IMAGE_INVENTORY.csv)；欄位說明：[IMAGE_INVENTORY_README.md](./IMAGE_INVENTORY_README.md)；機器可讀統計：[IMAGE_INVENTORY_MANIFEST.json](./IMAGE_INVENTORY_MANIFEST.json)。
 
 **重要限制：** 這是完整的圖庫 metadata 清單，不是逐張視覺驗收，也不是圖片本體備份。尚未完成全部圖片的 SHA-256 計算、近似圖辨識、對話來源核實、正式頁碼與版本確認、採用狀態確認。根目錄 102 筆暫列待辨識；其餘 147 筆的資料夾分類也不等於正式採用證據。不得僅依檔名或資料夾將圖片標記為正式定稿。
 
@@ -60,3 +62,11 @@ assets/
 - [ ] 逐張完成畫面、文字與六格驗收
 - [x] 索引統計與目前 Library 檔案數一致
 - [ ] 圖片二進位檔實際備份到 GitHub，且確認上傳後可讀取
+
+## 8. 自動檢查
+GitHub Actions 透過 `scripts/validate_image_inventory.py` 檢查：
+- CSV欄位、總筆數、Asset ID與Library路徑唯一性。
+- 作品分組、檔案副檔名數量、MIME Type、大小與建立時間格式。
+- 頁面紀錄範本是否固定六格，以及《無聲的證詞》頁面狀態表是否列出第1至6頁。
+
+此自動檢查不判讀圖片內容、不計算圖片雜湊，也不判斷使用者是否已採用某張圖；這些仍須人工核對原圖與來源紀錄。

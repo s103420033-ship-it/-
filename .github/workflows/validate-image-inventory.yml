@@ -1,0 +1,37 @@
+name: Validate manga asset inventory
+
+on:
+  push:
+    paths:
+      - "assets/IMAGE_INVENTORY.csv"
+      - "assets/IMAGE_INVENTORY_MANIFEST.json"
+      - "assets/IMAGE_INVENTORY_README.md"
+      - "templates/PAGE_RECORD.md"
+      - "projects/無聲的證詞/PAGE_STATUS.md"
+      - "scripts/validate_image_inventory.py"
+      - ".github/workflows/validate-image-inventory.yml"
+  pull_request:
+    paths:
+      - "assets/IMAGE_INVENTORY.csv"
+      - "assets/IMAGE_INVENTORY_MANIFEST.json"
+      - "assets/IMAGE_INVENTORY_README.md"
+      - "templates/PAGE_RECORD.md"
+      - "projects/無聲的證詞/PAGE_STATUS.md"
+      - "scripts/validate_image_inventory.py"
+      - ".github/workflows/validate-image-inventory.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate metadata inventory and page structure
+        run: python scripts/validate_image_inventory.py

@@ -29,16 +29,16 @@
   },
   "known_limitations": [
     "metadata index only; image binaries are not backed up in this repository",
-    "SHA-256 has not been calculated",
+    "SHA-256 has been calculated for 12 of 249 assets; 237 remain",
     "visual near-duplicate review and page/version/adoption verification remain incomplete"
   ],
   "root_review_progress": {
     "root_images_total": 102,
     "root_images_reviewed_this_round": 45,
     "root_images_still_unclassified": 57,
-    "notes": "45 root assets were visually inspected in batches 21–68. The remainder are kept in Root/unclassified until examined."
+    "notes": "45 root assets were visually inspected in batches 21–68. Remaining root assets stay unclassified until reviewed."
   },
-  "verified_sha256_count": 13,
+  "verified_sha256_count": 12,
   "duplicate_review_notes": [
     "1000006790.png and 1000006817.jpg are close visual variants of the archived old_flavor_trace_page3_corrected.png; raw hashes differ.",
     "1000006891.png is a visual candidate related to old_flavor_trace_page5_refined_records.png; raw hashes differ and image dimensions differ.",

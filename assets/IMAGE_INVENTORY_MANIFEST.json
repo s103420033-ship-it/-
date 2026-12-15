@@ -1,0 +1,26 @@
+{
+  "inventory_date": "2026-12-15",
+  "source": "ChatGPT Library recursive image-file metadata listing",
+  "verification": "All 249 Library image paths, MIME types, file sizes, and created_at values matched assets/IMAGE_INVENTORY.csv on 2026-12-15.",
+  "total_images": 249,
+  "format_counts": {
+    "png": 236,
+    "jpg": 0,
+    "jpeg": 11,
+    "webp": 2
+  },
+  "project_group_counts": {
+    "根目錄／未分類": 102,
+    "《雙重賽季》": 21,
+    "《午夜金牌局》": 16,
+    "《無名廚房》": 38,
+    "《舊味留痕》": 38,
+    "《無聲的證詞》": 28,
+    "跨作品待辨識素材": 6
+  },
+  "known_limitations": [
+    "metadata index only; image binaries are not backed up in this repository",
+    "SHA-256 has not been calculated",
+    "visual near-duplicate review and page/version/adoption verification remain incomplete"
+  ]
+}

@@ -47,6 +47,7 @@ def main() -> None:
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     expected_total = int(manifest["total_images"])
     expected_groups = manifest["project_group_counts"]
+    expected_formats = manifest["format_counts"]
 
     with CSV_PATH.open("r", encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
@@ -71,6 +72,10 @@ def main() -> None:
     groups = Counter(r["Project Group"].strip() for r in rows)
     if dict(groups) != expected_groups:
         fail(f"Project group counts differ from manifest: {dict(groups)}")
+
+    formats = Counter(Path(r["File Name"].strip()).suffix.lower().lstrip(".") for r in rows)
+    if dict(formats) != expected_formats:
+        fail(f"File extension counts differ from manifest: {dict(formats)}")
 
     for row in rows:
         filename = row["File Name"].strip()
@@ -114,6 +119,7 @@ def main() -> None:
         f"{len(rows)} image metadata rows; "
         f"{len(paths)} unique Library paths; "
         f"{len(groups)} project groups; "
+        f"{len(formats)} file extensions; "
         "6-panel page template; pages 1–6 status table."
     )
     print("NOTE: Image binaries, visual duplicates, source proof, and adoption are not automatically verified.")

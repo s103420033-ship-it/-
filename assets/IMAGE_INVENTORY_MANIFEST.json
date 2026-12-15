@@ -10,12 +10,18 @@
     "webp": 2
   },
   "project_group_counts": {
-    "根目錄／未分類": 57,
-    "《舊味留痕》候選（根目錄）": 13,
+    "根目錄／未分類": 1,
+    "《雙重賽季》候選（篇章待核）": 2,
+    "料理主線候選（作品待核）": 6,
+    "《舊味留痕》候選（根目錄）": 29,
     "《無聲的證詞》候選（封面）": 1,
     "非漫畫／外部截圖": 1,
     "跨作品／篇章比較候選": 6,
-    "《無聲的證詞》候選（匿名來信段）": 7,
+    "《無聲的證詞》／《遠方的來信》P1候選": 20,
+    "《無聲的證詞》／《遠方的來信》封面候選": 3,
+    "《午夜金牌局》候選（根目錄）": 3,
+    "《無聲的證詞》／《遠方的來信》P2候選": 9,
+    "《無聲的證詞》／《遠方的來信》P3局部對照圖": 1,
     "《雙重賽季》": 21,
     "《午夜金牌局》": 16,
     "《無名廚房》": 38,
@@ -23,8 +29,8 @@
     "《無聲的證詞》": 28,
     "跨作品待辨識素材": 6,
     "《無名廚房》候選（根目錄）": 1,
-    "《午夜金牌局》候選（根目錄）": 1,
-    "局部裁切／參照截圖": 13,
+    "跨作品／角色不符待辨識": 1,
+    "局部裁切／參照截圖": 16,
     "版本總覽／接觸表": 2
   },
   "known_limitations": [
@@ -34,9 +40,10 @@
   ],
   "root_review_progress": {
     "root_images_total": 102,
-    "root_images_reviewed_this_round": 45,
-    "root_images_still_unclassified": 57,
-    "notes": "45 root assets were visually inspected in batches 21–68. Remaining root assets stay unclassified until reviewed."
+    "root_images_visually_reviewed": 102,
+    "root_images_assigned_provisional_category": 101,
+    "root_images_unclassified_after_visual_review": 1,
+    "notes": "All 102 Library root images have been visually inspected. One image remains unclassified because its series and character cannot be reliably identified. Provisional groups are not adoption approvals."
   },
   "verified_sha256_count": 12,
   "duplicate_review_notes": [

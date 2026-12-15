@@ -34,6 +34,7 @@ assets/
   IMAGE_INVENTORY_README.md
   IMAGE_INVENTORY_MANIFEST.json
   ROOT_ASSET_REVIEW_BATCH_01.md
+  ROOT_ASSET_REVIEW_BATCH_02.md
 scripts/validate_image_inventory.py
 .github/workflows/validate-image-inventory.yml
 ```
@@ -43,46 +44,49 @@ scripts/validate_image_inventory.py
 ## 6. 本次圖庫盤點（2026-12-15）
 已重新執行 ChatGPT Library 圖像檔案遞迴盤點，並將 GitHub CSV 與目前 Library 清單逐筆比對：
 
-- 圖像檔案：249 筆（PNG 236、JPG 4、JPEG 7、WebP 2）。
-- 既有作品資料夾內：147 筆。
-- 根目錄素材：102 筆；本輪已視覺檢查並分流45筆，尚有57筆維持未分類。
-- 圖像清單分頁：3 頁；分頁警告：0。
-- 與 Library 比對：249/249 路徑匹配；MIME Type、檔案大小及建立時間均無差異。
-- SHA-256：本輪已計算12筆；其餘237筆尚未計算。
+- 圖像檔案：249筆（PNG 236、JPG 4、JPEG 7、WebP 2）。
+- 既有作品資料夾內：147筆。
+- 根目錄素材：102筆；已完成102/102張視覺檢查，其中101筆已有暫定素材類別，1筆因作品與人物無法可靠辨識而維持未分類。
+- 圖像清單分頁：3頁；分頁警告：0。
+- 與Library比對：249/249路徑匹配；MIME Type、檔案大小及建立時間均無差異。
+- SHA-256：已計算12筆；其餘237筆尚未計算。
 
-根目錄本輪暫定分流：
-- 13筆《舊味留痕》候選。
-- 7筆《無聲的證詞》匿名來信段候選（含1個像素相同的轉存副本）。
-- 1筆《無聲的證詞》封面候選。
-- 1筆《午夜金牌局》候選。
+根目錄主要暫定分流：
+- 29筆《舊味留痕》候選。
+- 20筆《無聲的證詞》後續篇章《遠方的來信》P1候選。
+- 9筆《遠方的來信》P2舊候選；主控表確認P2 V3為正式採用版，這些V1.3及檔案室圖不得取代V3。
+- 3筆《遠方的來信》封面候選。
+- 1筆《遠方的來信》P3局部髮型修復對照表，不是完整頁。
+- 3筆《午夜金牌局》候選。
+- 2筆《雙重賽季》賽車候選。
+- 6筆料理主線候選（作品待核）。
 - 1筆《無名廚房》候選。
-- 6筆跨作品／篇章比較候選。
-- 13筆局部裁切／參照截圖。
-- 2筆版本總覽／接觸表。
-- 1筆非漫畫外部截圖。
+- 1筆《無聲的證詞》前篇封面候選。
+- 6筆跨作品／篇章比較圖，另有1筆角色不符的跨作品待辨識素材。
+- 16筆局部裁切／參照截圖；2筆版本總覽／接觸表；1筆非漫畫外部截圖。
+- 另有1筆根目錄圖片已視覺檢查但作品歸屬仍未知。
 
-完整 metadata 索引：[IMAGE_INVENTORY.csv](./IMAGE_INVENTORY.csv)；欄位說明：[IMAGE_INVENTORY_README.md](./IMAGE_INVENTORY_README.md)；機器可讀統計：[IMAGE_INVENTORY_MANIFEST.json](./IMAGE_INVENTORY_MANIFEST.json)；本輪逐圖紀錄：[ROOT_ASSET_REVIEW_BATCH_01.md](./ROOT_ASSET_REVIEW_BATCH_01.md)。
+完整metadata索引：[IMAGE_INVENTORY.csv](./IMAGE_INVENTORY.csv)；欄位與限制：[IMAGE_INVENTORY_README.md](./IMAGE_INVENTORY_README.md)；機器可讀統計：[IMAGE_INVENTORY_MANIFEST.json](./IMAGE_INVENTORY_MANIFEST.json)；第一批：[ROOT_ASSET_REVIEW_BATCH_01.md](./ROOT_ASSET_REVIEW_BATCH_01.md)；第二批：[ROOT_ASSET_REVIEW_BATCH_02.md](./ROOT_ASSET_REVIEW_BATCH_02.md)。
 
-**重要限制：** 這是完整的圖庫 metadata 清單及第一輪局部視覺分流，不是249張逐圖驗收，也不是圖片本體備份。根目錄剩餘57筆尚未辨識；已暫定歸屬的候選也未取得使用者採用證據。SHA-256目前只有12筆，不能把近似像素圖、同一情節版本或轉存副本一律當成位元組相同檔。不得僅依檔名或資料夾將圖片標記為正式定稿。
+**重要限制：** 這是完整metadata清單及根目錄102張素材的第一輪視覺分流，不是249張逐圖驗收，也不是圖片本體備份。作品分組和候選狀態不等於頁碼確認或使用者採用。SHA-256目前只有12筆；不可把近似像素圖、同一情節版本或轉存副本一律當成位元組相同檔。不得僅依檔名或資料夾將圖片標記為正式定稿。
 
 ## 7. 盤點完成條件
 - [x] 取得目前所有圖像檔案完整清單
-- [x] 建立249筆圖像 metadata 索引
+- [x] 建立249筆圖像metadata索引
 - [x] 與目前Library逐筆核對路徑、MIME Type、檔案大小及建立時間
-- [x] 根目錄首批45筆完成視覺檢查與暫定分流
-- [ ] 完成剩餘57筆根目錄素材辨識
-- [ ] 逐檔下載並計算全部249筆 SHA-256
-- [ ] 比對重複及近似版本
+- [x] 根目錄102筆完成視覺檢查
+- [x] 101筆根目錄素材完成暫定分類；1筆保留待辨識
+- [ ] 逐檔下載並計算全部249筆SHA-256
+- [ ] 完成全部近似版本比對
 - [ ] 確認作品歸屬、頁碼及版本
 - [ ] 找到明確採用依據的才標記為正式採用
-- [ ] 未確認素材維持待辨識
 - [ ] 逐張完成畫面、文字與六格驗收
 - [ ] 圖片二進位檔實際備份到GitHub，且確認上傳後可讀取
 
 ## 8. 自動檢查
-GitHub Actions 透過 `scripts/validate_image_inventory.py` 檢查：
+GitHub Actions透過`scripts/validate_image_inventory.py`檢查：
 - CSV欄位、總筆數、Asset ID與Library路徑唯一性。
 - 作品分組、檔案副檔名數量、MIME Type、大小與建立時間格式。
-- 頁面紀錄範本是否固定六格，以及《無聲的證詞》頁面狀態表是否列出第1至6頁。
+- 頁面紀錄範本是否固定六格，以及《無聲的證詞》前篇頁面狀態表是否列出第1至6頁。
 
 此自動檢查不判讀圖片內容、不計算圖片雜湊，也不判斷使用者是否已採用某張圖；這些仍須人工核對原圖與來源紀錄。
